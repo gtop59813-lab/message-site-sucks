@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Vedika 💫</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{
+  background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+  height:100vh;overflow:hidden;color:white;
+}
+
+/* glass effect */
+.container{
+  max-width:600px;
+  backdrop-filter: blur(15px);
+  background: rgba(255,255,255,0.08);
+  border-radius:20px;
+  padding:30px;
+  box-shadow:0 0 30px rgba(255,255,255,0.1);
+}
+
+.slide{
+  position:absolute;width:100%;height:100%;
+  display:flex;justify-content:center;align-items:center;
+  text-align:center;padding:20px;
+  opacity:0;transform:scale(0.9);
+  transition:all 0.8s ease;
+}
+.active{opacity:1;transform:scale(1)}
+
+h1{
+  font-size:2.2rem;margin-bottom:20px;
+  text-shadow:0 0 10px rgba(255,255,255,0.7);
+}
+
+p{
+  line-height:1.7;font-size:1.1rem;min-height:120px;
+}
+
+.btn{
+  margin-top:25px;padding:10px 20px;border:none;border-radius:20px;
+  background:#ff7eb3;color:white;cursor:pointer;
+  box-shadow:0 0 15px #ff7eb3;
+  transition:0.3s;
+}
+.btn:hover{
+  transform:scale(1.1);
+  box-shadow:0 0 25px #ff7eb3,0 0 40px #ff7eb3;
+}
+
+/* typing */
+.typing{border-right:2px solid white;white-space:pre-line;overflow:hidden}
+
+/* glow background particles */
+.glow{
+  position:absolute;width:200px;height:200px;
+  background:radial-gradient(circle,rgba(255,126,179,0.4),transparent);
+  filter:blur(50px);
+  animation:move 10s infinite alternate;
+}
+@keyframes move{
+  0%{transform:translate(0,0)}
+  100%{transform:translate(200px,200px)}
+}
+
+</style>
+</head>
+<body>
+
+<div class="glow" style="top:10%;left:10%"></div>
+<div class="glow" style="bottom:10%;right:10%"></div>
+
+<audio id="bgm" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_8d7b9c8f2c.mp3?filename=romantic-piano-110871.mp3" type="audio/mpeg">
+</audio>
+
+<!-- FIRST PAGE FIXED -->
+<div class="slide active">
+  <div class="container">
+    <h1>Heyyy Vedika 💖</h1>
+    <button class="btn" onclick="startStory()">Tap to start ✨</button>
+  </div>
+</div>
+
+<div class="slide"><div class="container"><p class="typing" data-text="Hellooooooo Vedika… Thank you for talking to me.\n\nI can’t forget those 15–20 days we talked... I loved talking to you."></p><button class="btn" onclick="nextSlide()">Next ➜</button></div></div>
+
+<div class="slide"><div class="container"><p class="typing" data-text="Thank you for talking to me during New Year... it meant a lot 😁"></p><button class="btn" onclick="nextSlide()">Next ➜</button></div></div>
+
+<div class="slide"><div class="container"><p class="typing" data-text="Thank you for your effort... no one has done that for me before."></p><button class="btn" onclick="nextSlide()">Next ➜</button></div></div>
+
+<div class="slide"><div class="container"><p class="typing" data-text="Your advice about my mom... it really mattered ❤️"></p><button class="btn" onclick="nextSlide()">Next ➜</button></div></div>
+
+<div class="slide"><div class="container"><p class="typing" data-text="I’ve been thinking about you for 2 months... even if you forgot me 😭"></p><button class="btn" onclick="nextSlide()">Next ➜</button></div></div>
+
+<div class="slide"><div class="container"><p class="typing" data-text="I made a small gift for you... hope you like it 🫠"></p><button class="btn" onclick="nextSlide()">Next ➜</button></div></div>
+
+<div class="slide"><div class="container"><p class="typing" data-text="If you ever feel like talking again... I’ll be there 🙂"></p></div></div>
+
+<script>
+let current=0;
+const slides=document.querySelectorAll('.slide');
+
+function typeEffect(el){
+  let text=el.getAttribute('data-text');
+  el.innerHTML='';
+  let i=0;
+  function typing(){
+    if(i<text.length){
+      el.innerHTML+=text.charAt(i);
+      i++;
+      setTimeout(typing,20);
+    }
+  }
+  typing();
+}
+
+function startStory(){
+  document.getElementById('bgm').play();
+  nextSlide();
+}
+
+function nextSlide(){
+  slides[current].classList.remove('active');
+  current++;
+  if(current<slides.length){
+    slides[current].classList.add('active');
+    let t=slides[current].querySelector('.typing');
+    if(t) typeEffect(t);
+  }
+}
+</script>
+
+</body>
+</html>
